@@ -2144,6 +2144,44 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/ai-workspace" element={<AiWorkspace />} />
       </Routes>
+
+      {/* QR Code PWA Install Pop-up (Desktop Only) */}
+      <div 
+        className="qr-install-widget"
+        style={{
+          position: 'fixed',
+          bottom: '30px',
+          left: '30px',
+          background: 'rgba(10, 10, 10, 0.9)',
+          backdropFilter: 'blur(10px)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          padding: '15px',
+          borderRadius: '16px',
+          boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+          zIndex: 9998,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '10px',
+          width: '180px'
+        }}
+      >
+        <style>
+          {`
+            @media (max-width: 768px) {
+              .qr-install-widget { display: none !important; }
+            }
+          `}
+        </style>
+        <div style={{ fontSize: '12px', fontWeight: 'bold', color: 'rgba(255,255,255,0.7)', textAlign: 'center', lineHeight: '1.4' }}>
+          📱 Scan untuk Install Aplikasi di HP
+        </div>
+        <img 
+          src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://alveza-frontend.vercel.app/&bgcolor=ffffff&color=0a0a0a&margin=2" 
+          alt="QR Code" 
+          style={{ width: '130px', height: '130px', borderRadius: '8px', border: '2px solid white' }} 
+        />
+      </div>
     </BrowserRouter>
   )
 }
